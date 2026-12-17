@@ -9,6 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="AJ COFFEE">
   <title>AJ COFFEE HOUSE — ระบบสั่งเครื่องดื่ม &amp; POS</title>
   <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <style>
@@ -4638,6 +4640,13 @@
         }
       });
     });
+
+    // === PWA SERVICE WORKER REGISTRATION (Enables Android Chrome Install) ===
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 
 </body>
