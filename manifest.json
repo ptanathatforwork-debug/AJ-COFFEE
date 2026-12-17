@@ -1,0 +1,11 @@
+{
+  "name": "AJ COFFEE HOUSE",
+  "short_name": "AJ COFFEE",
+  "description": "ระบบสั่งเครื่องดื่ม จอคิวร้าน และ POS ของร้าน AJ COFFEE HOUSE",
+  "start_url": "./index.html?view=shop",
+  "display": "standalone",
+  "background_color": "#FAF7F4",
+  "theme_color": "#FAF7F4",
+  "orientation": "any",
+  "lang": "th"
+}
