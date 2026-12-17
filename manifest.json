@@ -1,9 +1,9 @@
 {
-  "id": "/",
+  "id": "/?view=customer",
   "name": "AJ COFFEE HOUSE",
   "short_name": "AJ COFFEE",
-  "description": "ระบบสั่งเครื่องดื่มและคิวร้าน AJ COFFEE HOUSE",
-  "start_url": "./",
+  "description": "สั่งเครื่องดื่มและดูคิว AJ COFFEE HOUSE",
+  "start_url": "./?view=customer",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

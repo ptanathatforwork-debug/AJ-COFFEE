@@ -8,7 +8,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AJ COFFEE">
   <title>AJ COFFEE HOUSE — ระบบสั่งเครื่องดื่ม &amp; POS</title>
-  <link rel="manifest" href="./manifest.json">
+  <link id="appManifestLink" rel="manifest" href="./manifest.json">
+  <script>
+    if (new URLSearchParams(window.location.search).get('view') === 'shop') {
+      document.getElementById('appManifestLink').setAttribute('href', './manifest-shop.json');
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4593,10 +4598,12 @@
       const params = new URLSearchParams(window.location.search);
       const viewParam = params.get('view');
 
+      const isShopMode = IS_LIVE_MODE ? (viewParam === 'shop') : (viewParam !== 'customer' && viewParam !== 'order');
+
       if (IS_LIVE_MODE) {
         document.getElementById('connStatusDot').classList.add('live');
         document.getElementById('connStatusText').innerText = 'เชื่อมต่อ Supabase Real-time แล้ว';
-        if (viewParam === 'customer' || viewParam === 'order') {
+        if (!isShopMode) {
           document.getElementById('modeBanner').style.display = 'none';
         } else {
           document.getElementById('demoRoleSwitcher').style.display = 'none';
@@ -4608,7 +4615,7 @@
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
 
-      const initialRole = (viewParam === 'customer' || viewParam === 'order') ? 'customer' : 'shop';
+      const initialRole = isShopMode ? 'shop' : 'customer';
       setupAppRole(initialRole);
 
       await refreshMenuData(false);
