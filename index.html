@@ -4598,7 +4598,8 @@
       const params = new URLSearchParams(window.location.search);
       const viewParam = params.get('view');
 
-      const isShopMode = IS_LIVE_MODE ? (viewParam === 'shop') : (viewParam !== 'customer' && viewParam !== 'order');
+      const isShopPage = window.location.pathname.toLowerCase().endsWith('/shop.html') || window.location.pathname.toLowerCase().endsWith('/shop');
+      const isShopMode = IS_LIVE_MODE ? (isShopPage || viewParam === 'shop') : (viewParam !== 'customer' && viewParam !== 'order');
 
       if (IS_LIVE_MODE) {
         document.getElementById('connStatusDot').classList.add('live');

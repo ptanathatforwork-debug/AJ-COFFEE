@@ -1,9 +1,9 @@
 {
-  "id": "/?view=shop",
+  "id": "/shop.html",
   "name": "AJ COFFEE (ฝั่งร้าน)",
   "short_name": "AJ ร้าน",
   "description": "จอคิวร้านและระบบ POS — AJ COFFEE HOUSE",
-  "start_url": "./?view=shop",
+  "start_url": "./shop.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
