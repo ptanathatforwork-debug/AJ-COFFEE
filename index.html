@@ -287,6 +287,79 @@
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="sound-test-btn" onclick="openSalesSummaryModal()">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>สรุปรายวัน/เดือน</span>
+          </button>
+          <button type="button" class="sound-test-btn" onclick="exportHistoryCsv()">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>ส่งออก CSV</span>
+          </button>
+          <button type="button" class="sound-test-btn" onclick="loadShopOrderHistory(true)">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg><span>รีเฟรช</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="history-filter-card">
+        <div class="history-pill-row">
+          <button type="button" class="history-pill-btn active" data-hperiod="today" onclick="setHistoryPeriod('today', this)">วันนี้</button>
+          <button type="button" class="history-pill-btn" data-hperiod="7d" onclick="setHistoryPeriod('7d', this)">7 วันล่าสุด</button>
+          <button type="button" class="history-pill-btn" data-hperiod="month" onclick="setHistoryPeriod('month', this)">เดือนนี้</button>
+          <button type="button" class="history-pill-btn" data-hperiod="all" onclick="setHistoryPeriod('all', this)">ทั้งหมด</button>
+          <input type="date" id="historyDateFilter" class="history-date-input" aria-label="เลือกวันที่เฉพาะ" onchange="onHistoryDatePick(this.value)">
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div class="search-field-wrap" style="flex:1; min-width:220px;">
+            <span class="search-field-icon"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <input type="text" id="historySearchInput" class="search-input" style="min-height:42px; font-size:0.86rem;" placeholder="ค้นหาชื่อลูกค้า, คิว, รหัสบิล, หรือชื่อเมนู..." oninput="renderShopOrderHistory()">
+          </div>
+          <div class="history-pill-row">
+            <button type="button" class="history-pill-btn active" data-hstatus="ALL" onclick="setHistoryStatus('ALL', this)">ทุกสถานะ</button>
+            <button type="button" class="history-pill-btn" data-hstatus="รอดำเนินการ" onclick="setHistoryStatus('รอดำเนินการ', this)">รอดำเนินการ</button>
+            <button type="button" class="history-pill-btn" data-hstatus="ชงเสร็จแล้ว" onclick="setHistoryStatus('ชงเสร็จแล้ว', this)">ชงเสร็จแล้ว</button>
+            <button type="button" class="history-pill-btn" data-hstatus="ยกเลิก" onclick="setHistoryStatus('ยกเลิก', this)">ยกเลิก</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-kpi-grid">
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">ยอดขายรวม</span>
+          <span class="history-kpi-val" id="histKpiRev">0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPeriodLabel">วันนี้</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">จำนวนออเดอร์</span>
+          <span class="history-kpi-val" id="histKpiOrders">0 บิล</span>
+          <span class="history-kpi-sub" id="histKpiStatusBreakdown">รอชง 0 • เสร็จแล้ว 0</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">จำนวนแก้วรวม</span>
+          <span class="history-kpi-val" id="histKpiCups">0 แก้ว</span>
+          <span class="history-kpi-sub" id="histKpiAvg">เฉลี่ย 0 ฿ / บิล</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">แยกวิธีชำระเงิน</span>
+          <span class="history-kpi-sub" id="histKpiPayCash" style="font-weight:700; color:var(--color-primary);">เงินสด: 0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPayTransfer">สแกน/โอน: 0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPayThai">ไทยช่วยไทย: 0 ฿</span>
+        </div>
+      </div>
+
+      <div id="shopHistoryList" class="history-list"></div>
+    </div>
+  </main>
+
+  <!-- 4. SCREEN: SHOP POS -->
+  <main class="app-screen" id="screenShopPos">
+    <div class="pos-subheader">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="kitchen-icon-tile" style="width:42px; height:42px;"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1.5a3 3 0 0 1 0 6H17"/><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M7 2.5v2"/><path d="M11 2.5v2"/><path d="M15 2.5v2"/></svg></div>
+        <div>
+          <h2 style="font-size: 1.06rem; font-weight: 800; color: var(--color-primary);">หน้าร้าน POS &amp; แคชเชียร์</h2>
+          <span style="font-size: 0.78rem; color: var(--color-text-muted);">AJ COFFEE HOUSE • 082-085-6679</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <button type="button" class="sound-test-btn" onclick="refreshMenuData(true)"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg><span>โหลดเมนู</span></button>
       </div>
     </div>
