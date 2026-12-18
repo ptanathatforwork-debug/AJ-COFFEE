@@ -11,7 +11,7 @@
     // เปลี่ยนเป็น true เมื่อตั้งค่า Database Webhook บน Supabase แล้ว (กันสแปม LINE จากเบราว์เซอร์)
     const USE_DB_WEBHOOK_FOR_LINE = true;
     // เปลี่ยนเป็น true เมื่อสร้างบัญชีร้านใน Supabase Authentication > Users แล้ว (ล็อกหน้าหลังบ้าน)
-    const SHOP_AUTH_REQUIRED = false;
+    const SHOP_AUTH_REQUIRED = true;
     let currentShopUser = null;
     let pendingCustSlipBlob = null;
     let pendingCustSlipName = '';
