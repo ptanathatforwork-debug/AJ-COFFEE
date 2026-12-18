@@ -2428,6 +2428,73 @@
         font-size: 0.76rem;
       }
     }
+  
+    /* === SHOP ORDER HISTORY & SALES SCREEN === */
+    .history-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; }
+    .history-header-card {
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 22px;
+      padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .history-filter-card {
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px;
+      padding: 14px 16px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 12px;
+    }
+    .history-pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .history-pill-btn {
+      min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--color-border-strong);
+      background: var(--color-bg); color: var(--color-text-secondary); font-family: inherit;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+    }
+    .history-pill-btn.active {
+      background: var(--color-primary); color: #FFFFFF; border-color: var(--color-primary);
+    }
+    .history-date-input {
+      min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-border-strong);
+      background: var(--color-surface); color: var(--color-text); font-family: inherit; font-size: 0.84rem; font-weight: 600;
+    }
+    .history-kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 780px) { .history-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .history-kpi-card {
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px;
+      padding: 14px 16px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 4px;
+    }
+    .history-kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--color-text-muted); }
+    .history-kpi-val { font-size: 1.38rem; font-weight: 800; color: var(--color-primary); line-height: 1.2; }
+    .history-kpi-sub { font-size: 0.76rem; color: var(--color-text-secondary); line-height: 1.4; }
+    .history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .history-list { grid-template-columns: 1fr; } }
+    .history-order-card {
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px;
+      padding: 14px 16px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 10px;
+    }
+    .history-order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .history-q-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--color-primary); color: #FFFFFF; font-size: 0.82rem; font-weight: 800;
+    }
+    .history-status-badge {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700;
+    }
+    .history-status-done { background: #E9F7EF; color: #1E7E46; }
+    .history-status-pending { background: #FEF3E2; color: #B45309; }
+    .history-meta { font-size: 0.8rem; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 3px; }
+    .history-items-box {
+      background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.84rem; color: var(--color-text); line-height: 1.55; white-space: pre-line;
+    }
+    .history-note-box {
+      background: #FFF9F0; border: 1px dashed #DFC29E; border-radius: 10px;
+      padding: 7px 10px; font-size: 0.8rem; color: #7A4B1E;
+    }
+    .history-order-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-top: 1px dashed var(--color-border-strong); padding-top: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -2481,6 +2548,9 @@
       </button>
       <button type="button" class="nav-tab-btn" id="btnShopPosTab" onclick="switchShopTab('pos')">
         <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>หน้าร้าน POS</span>
+      </button>
+      <button type="button" class="nav-tab-btn" id="btnShopHistoryTab" onclick="switchShopTab('history')">
+        <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><rect x="6" y="11" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="12" rx="1"/><rect x="16" y="4" width="3" height="15" rx="1"/></svg><span>ประวัติออเดอร์</span>
       </button>
       <button type="button" class="nav-tab-btn nav-tab-subtle" onclick="openMenuManageModal()">
         <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg><span>เปิด/ปิดเมนู</span>
@@ -2678,6 +2748,81 @@
       </div>
 
       <div class="queue-grid" id="kitchenQueueGrid"></div>
+    </div>
+  </main>
+
+  <!-- 3.5 SCREEN: SHOP ORDER HISTORY & SALES -->
+  <main class="app-screen" id="screenShopHistory">
+    <div class="history-wrap">
+      <div class="history-header-card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="kitchen-icon-tile" style="width:44px; height:44px;">
+            <svg class="ui-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><rect x="6" y="11" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="12" rx="1"/><rect x="16" y="4" width="3" height="15" rx="1"/></svg>
+          </div>
+          <div>
+            <h2 style="font-size:1.12rem; font-weight:800; color:var(--color-primary);">ประวัติออเดอร์ &amp; ยอดขาย</h2>
+            <span style="font-size:0.8rem; color:var(--color-text-muted);">เช็กออเดอร์ย้อนหลังทุกบิล ค้นหา และดาวน์โหลด CSV</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="sound-test-btn" onclick="openSalesSummaryModal()">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>สรุปรายวัน/เดือน</span>
+          </button>
+          <button type="button" class="sound-test-btn" onclick="exportHistoryCsv()">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>ส่งออก CSV</span>
+          </button>
+          <button type="button" class="sound-test-btn" onclick="loadShopOrderHistory(true)">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg><span>รีเฟรช</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="history-filter-card">
+        <div class="history-pill-row">
+          <button type="button" class="history-pill-btn active" data-hperiod="today" onclick="setHistoryPeriod('today', this)">วันนี้</button>
+          <button type="button" class="history-pill-btn" data-hperiod="7d" onclick="setHistoryPeriod('7d', this)">7 วันล่าสุด</button>
+          <button type="button" class="history-pill-btn" data-hperiod="month" onclick="setHistoryPeriod('month', this)">เดือนนี้</button>
+          <button type="button" class="history-pill-btn" data-hperiod="all" onclick="setHistoryPeriod('all', this)">ทั้งหมด</button>
+          <input type="date" id="historyDateFilter" class="history-date-input" aria-label="เลือกวันที่เฉพาะ" onchange="onHistoryDatePick(this.value)">
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div class="search-field-wrap" style="flex:1; min-width:220px;">
+            <span class="search-field-icon"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <input type="text" id="historySearchInput" class="search-input" style="min-height:42px; font-size:0.86rem;" placeholder="ค้นหาชื่อลูกค้า, คิว, รหัสบิล, หรือชื่อเมนู..." oninput="renderShopOrderHistory()">
+          </div>
+          <div class="history-pill-row">
+            <button type="button" class="history-pill-btn active" data-hstatus="ALL" onclick="setHistoryStatus('ALL', this)">ทุกสถานะ</button>
+            <button type="button" class="history-pill-btn" data-hstatus="รอดำเนินการ" onclick="setHistoryStatus('รอดำเนินการ', this)">รอดำเนินการ</button>
+            <button type="button" class="history-pill-btn" data-hstatus="ชงเสร็จแล้ว" onclick="setHistoryStatus('ชงเสร็จแล้ว', this)">ชงเสร็จแล้ว</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-kpi-grid">
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">ยอดขายรวม</span>
+          <span class="history-kpi-val" id="histKpiRev">0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPeriodLabel">วันนี้</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">จำนวนออเดอร์</span>
+          <span class="history-kpi-val" id="histKpiOrders">0 บิล</span>
+          <span class="history-kpi-sub" id="histKpiStatusBreakdown">รอชง 0 • เสร็จแล้ว 0</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">จำนวนแก้วรวม</span>
+          <span class="history-kpi-val" id="histKpiCups">0 แก้ว</span>
+          <span class="history-kpi-sub" id="histKpiAvg">เฉลี่ย 0 ฿ / บิล</span>
+        </div>
+        <div class="history-kpi-card">
+          <span class="history-kpi-label">แยกวิธีชำระเงิน</span>
+          <span class="history-kpi-sub" id="histKpiPayCash" style="font-weight:700; color:var(--color-primary);">เงินสด: 0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPayTransfer">สแกน/โอน: 0 ฿</span>
+          <span class="history-kpi-sub" id="histKpiPayThai">ไทยช่วยไทย: 0 ฿</span>
+        </div>
+      </div>
+
+      <div id="shopHistoryList" class="history-list"></div>
     </div>
   </main>
 
@@ -3333,6 +3478,7 @@
       document.getElementById('screenCustQueue').classList.toggle('active-screen', tab === 'queue');
       document.getElementById('screenShopKitchen').classList.remove('active-screen');
       document.getElementById('screenShopPos').classList.remove('active-screen');
+      const _hs = document.getElementById('screenShopHistory'); if (_hs) _hs.classList.remove('active-screen');
 
       if (tab === 'order') {
         renderCustMenuGrid();
@@ -3346,13 +3492,19 @@
     function switchShopTab(tab) {
       document.getElementById('btnShopKitchenTab').classList.toggle('active', tab === 'kitchen');
       document.getElementById('btnShopPosTab').classList.toggle('active', tab === 'pos');
+      const histBtn = document.getElementById('btnShopHistoryTab');
+      if (histBtn) histBtn.classList.toggle('active', tab === 'history');
       document.getElementById('screenShopKitchen').classList.toggle('active-screen', tab === 'kitchen');
       document.getElementById('screenShopPos').classList.toggle('active-screen', tab === 'pos');
+      const histScr = document.getElementById('screenShopHistory');
+      if (histScr) histScr.classList.toggle('active-screen', tab === 'history');
       document.getElementById('screenCustOrder').classList.remove('active-screen');
       document.getElementById('screenCustQueue').classList.remove('active-screen');
 
       if (tab === 'kitchen') {
         refreshOrders(false);
+      } else if (tab === 'history') {
+        loadShopOrderHistory(false);
       } else {
         renderPosMenuGrid();
         renderPosCart();
@@ -4655,6 +4807,192 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+  
+    // === SHOP ORDER HISTORY & SALES TAB ===
+    let shopHistoryCache = [];
+    let historyPeriod = 'today';
+    let historyPickedDate = '';
+    let historyStatusFilter = 'ALL';
+
+    function setHistoryPeriod(period, btnEl) {
+      historyPeriod = period;
+      historyPickedDate = '';
+      const dp = document.getElementById('historyDateFilter');
+      if (dp) dp.value = '';
+      document.querySelectorAll('[data-hperiod]').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderShopOrderHistory();
+    }
+
+    function onHistoryDatePick(val) {
+      if (!val) return;
+      historyPeriod = 'date';
+      historyPickedDate = val;
+      document.querySelectorAll('[data-hperiod]').forEach(b => b.classList.remove('active'));
+      renderShopOrderHistory();
+    }
+
+    function setHistoryStatus(st, btnEl) {
+      historyStatusFilter = st;
+      document.querySelectorAll('[data-hstatus]').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderShopOrderHistory();
+    }
+
+    async function loadShopOrderHistory(showFeedback) {
+      const listEl = document.getElementById('shopHistoryList');
+      if (listEl && !shopHistoryCache.length) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--color-text-muted);">กำลังโหลดประวัติออเดอร์...</div>';
+      }
+      try {
+        const all = await fetchAllOrdersForSummary();
+        shopHistoryCache = (all || []).slice().sort((a, b) => {
+          const ka = `${a.order_date || ''} ${a.order_time || ''}`;
+          const kb = `${b.order_date || ''} ${b.order_time || ''}`;
+          return kb.localeCompare(ka);
+        });
+        renderShopOrderHistory();
+        if (showFeedback) showToast('อัปเดตประวัติออเดอร์แล้ว', 'success');
+      } catch (err) {
+        if (listEl) listEl.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:#B42318;">โหลดข้อมูลไม่สำเร็จ ลองกดรีเฟรชอีกครั้ง</div>';
+      }
+    }
+
+    function getFilteredHistoryOrders() {
+      const todayStr = getBangkokTodayDateStr();
+      const todayDt = new Date(todayStr + 'T00:00:00');
+      const q = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+
+      return shopHistoryCache.filter(o => {
+        const dStr = String(o.order_date || '');
+        if (historyPeriod === 'today' && dStr !== todayStr) return false;
+        if (historyPeriod === 'date' && dStr !== historyPickedDate) return false;
+        if (historyPeriod === 'month' && dStr.substring(0, 7) !== todayStr.substring(0, 7)) return false;
+        if (historyPeriod === '7d') {
+          const oDt = new Date(dStr + 'T00:00:00');
+          const diffDays = (todayDt - oDt) / 86400000;
+          if (isNaN(diffDays) || diffDays < 0 || diffDays > 6) return false;
+        }
+        if (historyStatusFilter !== 'ALL' && String(o.status || '') !== historyStatusFilter) return false;
+        if (q) {
+          const hay = `${o.id || ''} ${o.queue_no || ''} ${o.customer_name || ''} ${o.pickup_display || ''} ${o.items_text || ''} ${o.payment_method || ''} ${o.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderShopOrderHistory() {
+      const listEl = document.getElementById('shopHistoryList');
+      if (!listEl) return;
+      const rows = getFilteredHistoryOrders();
+
+      let rev = 0, cups = 0, pendingCnt = 0, doneCnt = 0;
+      let cashRev = 0, transferRev = 0, thaiRev = 0;
+
+      rows.forEach(o => {
+        const amt = Number(o.total_amount) || 0;
+        const st = String(o.status || '');
+        if (st === 'ชงเสร็จแล้ว') doneCnt++;
+        else if (st === 'รอดำเนินการ') pendingCnt++;
+        if (st !== 'ยกเลิก') {
+          rev += amt;
+          const pm = String(o.payment_method || 'เงินสด');
+          if (pm.includes('เงินสด')) cashRev += amt;
+          else if (pm.includes('ไทยช่วยไทย')) thaiRev += amt;
+          else transferRev += amt;
+        }
+        const itemCups = (o.items && o.items.length)
+          ? o.items.reduce((s, it) => s + (Number(it.qty) || 0), 0)
+          : (String(o.items_text || '').match(/x(\d+)/g) || []).reduce((s, m) => s + Number(m.slice(1)), 0);
+        cups += itemCups;
+      });
+
+      const periodLabels = {
+        today: 'วันนี้ (' + getBangkokTodayDateStr() + ')',
+        '7d': '7 วันล่าสุด',
+        month: 'เดือนนี้',
+        all: 'ทั้งหมดทุกรายการ',
+        date: 'วันที่ ' + historyPickedDate
+      };
+
+      document.getElementById('histKpiRev').textContent = rev.toLocaleString('th-TH') + ' ฿';
+      document.getElementById('histKpiPeriodLabel').textContent = periodLabels[historyPeriod] || '';
+      document.getElementById('histKpiOrders').textContent = rows.length.toLocaleString('th-TH') + ' บิล';
+      document.getElementById('histKpiStatusBreakdown').textContent = `รอชง ${pendingCnt} • เสร็จแล้ว ${doneCnt}`;
+      document.getElementById('histKpiCups').textContent = cups.toLocaleString('th-TH') + ' แก้ว';
+      document.getElementById('histKpiAvg').textContent = `เฉลี่ย ${rows.length ? Math.round(rev / rows.length).toLocaleString('th-TH') : 0} ฿ / บิล`;
+      document.getElementById('histKpiPayCash').textContent = `เงินสด: ${cashRev.toLocaleString('th-TH')} ฿`;
+      document.getElementById('histKpiPayTransfer').textContent = `สแกน/โอน: ${transferRev.toLocaleString('th-TH')} ฿`;
+      document.getElementById('histKpiPayThai').textContent = `ไทยช่วยไทย: ${thaiRev.toLocaleString('th-TH')} ฿`;
+
+      if (!rows.length) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; background:var(--color-surface); border:1px dashed var(--color-border-strong); border-radius:20px; padding:36px 20px; text-align:center; color:var(--color-text-muted); font-weight:600;">ไม่พบออเดอร์ในช่วงเวลาหรือเงื่อนไขที่เลือก</div>';
+        return;
+      }
+
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      listEl.innerHTML = rows.map(o => {
+        const isDone = String(o.status || '') === 'ชงเสร็จแล้ว';
+        const statusCls = isDone ? 'history-status-done' : 'history-status-pending';
+        const noteHtml = (o.note && String(o.note).trim())
+          ? `<div class="history-note-box"><strong>โน้ตถึงร้าน:</strong> ${esc(o.note)}</div>`
+          : '';
+        const actionBtn = !isDone
+          ? `<button type="button" class="history-pill-btn active" style="min-height:36px; padding:5px 12px; font-size:0.78rem;" onclick="completeOrderFromHistory('${esc(o.id)}')">ชงเสร็จแล้ว</button>`
+          : `<span style="font-size:0.76rem; color:var(--color-text-muted);">${esc(o.source || 'ลูกค้าออนไลน์')}</span>`;
+
+        return `
+          <article class="history-order-card">
+            <div class="history-order-top">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="history-q-pill">${esc(o.queue_no || '-')}</span>
+                <span style="font-size:0.78rem; font-weight:700; color:var(--color-text-muted);">${esc(o.order_date)} • ${esc(o.order_time)}</span>
+              </div>
+              <span class="history-status-badge ${statusCls}">${esc(o.status || 'รอดำเนินการ')}</span>
+            </div>
+            <div class="history-meta">
+              <div><strong style="color:var(--color-primary);">ลูกค้า:</strong> ${esc(o.customer_name || '-')}</div>
+              <div><strong style="color:var(--color-primary);">วิธีรับ:</strong> ${esc(o.pickup_display || '-')} &nbsp;|&nbsp; <strong style="color:var(--color-primary);">ชำระ:</strong> ${esc(o.payment_method || '-')}</div>
+              <div style="font-size:0.74rem; color:var(--color-text-muted);">รหัสบิล: ${esc(o.id || '-')}</div>
+            </div>
+            <div class="history-items-box">${esc(o.items_text || '-')}</div>
+            ${noteHtml}
+            <div class="history-order-foot">
+              <div style="font-size:1.05rem; font-weight:800; color:var(--color-primary);">${Number(o.total_amount || 0).toLocaleString('th-TH')} ฿</div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function completeOrderFromHistory(orderId) {
+      await markKitchenOrderDone(orderId);
+      await loadShopOrderHistory(false);
+    }
+
+    function exportHistoryCsv() {
+      const rows = getFilteredHistoryOrders();
+      if (!rows.length) { showToast('ไม่มีข้อมูลสำหรับส่งออก', 'warning'); return; }
+      const headers = ['รหัสบิล','คิว','วันที่','เวลา','ชื่อลูกค้า','วิธีรับ','รายการเครื่องดื่ม','ยอดรวม','วิธีชำระเงิน','ช่องทาง','โน้ตถึงร้าน','สถานะ'];
+      const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' | ') + '"';
+      const lines = [headers.map(csvCell).join(',')];
+      rows.forEach(o => {
+        lines.push([
+          o.id, o.queue_no, o.order_date, o.order_time, o.customer_name,
+          o.pickup_display, o.items_text, o.total_amount, o.payment_method,
+          o.source, o.note, o.status
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `aj-coffee-orders-${getBangkokTodayDateStr()}.csv`;
+      a.click();
+      showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย', 'success');
+    }
+
   </script>
 
 </body>
