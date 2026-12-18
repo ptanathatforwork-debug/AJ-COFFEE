@@ -1,5 +1,5 @@
 // AJ COFFEE HOUSE — Lightweight Service Worker for Android & iOS PWA Install
-const CACHE_NAME = 'aj-coffee-pwa-v1';
+const CACHE_NAME = 'aj-coffee-pwa-v5-1';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

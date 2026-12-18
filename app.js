@@ -350,6 +350,8 @@
       document.getElementById('custPayBtnTransfer').classList.toggle('active', method === 'สแกน/โอนธนาคาร');
       document.getElementById('custTransferNote').style.display = method === 'สแกน/โอนธนาคาร' ? 'block' : 'none';
       document.getElementById('custThaiAidNote').style.display = method === 'ไทยช่วยไทย' ? 'block' : 'none';
+      const slipSec = document.getElementById('custSlipSection');
+      if (slipSec) slipSec.style.display = (method === 'สแกน/โอนธนาคาร' || method === 'ไทยช่วยไทย') ? 'block' : 'none';
     }
 
     function setCustCategory(cat, btnEl) {
@@ -982,7 +984,7 @@
       const itemsSnapshot = custCart.map(i => ({ ...i }));
       try {
         let uploadedSlipUrl = '';
-        if (custPayment === 'สแกน/โอนธนาคาร' && pendingCustSlipBlob) {
+        if ((custPayment === 'สแกน/โอนธนาคาร' || custPayment === 'ไทยช่วยไทย') && pendingCustSlipBlob) {
           submitBtn.innerText = 'กำลังอัปโหลดสลิป...';
           uploadedSlipUrl = await uploadCustSlipToStorage(pendingCustSlipBlob);
         }
@@ -1817,8 +1819,16 @@
         const isDone = st === 'ชงเสร็จแล้ว';
         const isCancel = st === 'ยกเลิก';
         const statusCls = isDone ? 'history-status-done' : (isCancel ? 'history-status-cancel' : 'history-status-pending');
-        const noteHtml = (o.note && String(o.note).trim())
-          ? `<div class="history-note-box"><strong>โน้ตถึงร้าน:</strong> ${esc(o.note)}</div>`
+        const cleanHistNote = (() => {
+          const raw = String(o.note || '').trim();
+          if (!raw) return '';
+          const idx = raw.indexOf('โน้ต:');
+          if (idx !== -1) return raw.slice(idx + 5).trim();
+          if (raw.startsWith('สั่งออนไลน์')) return '';
+          return raw;
+        })();
+        const noteHtml = cleanHistNote
+          ? `<div class="history-note-box"><strong>โน้ตถึงร้าน:</strong> ${esc(cleanHistNote)}</div>`
           : '';
         const slipBtnHtml = o.slip_url
           ? `<button type="button" class="btn-view-slip" onclick="openSlipLightbox('${esc(o.slip_url)}')">ดูสลิป</button>`
